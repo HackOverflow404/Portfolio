@@ -11,7 +11,7 @@ const rl = readline.createInterface({
 rl.question('Enter commit message: ', (msg) => {
   rl.close();
   try {
-    execSync('npm run build', { stdio: 'inherit' });
+    execSync('pnpm run build', { stdio: 'inherit' });
     execSync('git add .', { stdio: 'inherit' });
     execSync(`git commit -m "${msg}"`, { stdio: 'inherit' });
     execSync('git push origin main', { stdio: 'inherit' });
