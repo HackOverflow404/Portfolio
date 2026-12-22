@@ -17,42 +17,42 @@ const aboutSections = [
   {
     id: "Who-I-Am",
     heading: "Who I Am",
-    body: "I'm Medhansh Garg, a Computer Engineering student at UIUC with a strong interest in cybersecurity and embedded systems. I like building things that actually work, and I like understanding them well enough to know where they might break.",
+    body: "I'm Medhansh Garg, a Computer Engineering student at UIUC. I'm mostly interested in cybersecurity and embedded systems: building things that work, and understanding them well enough to know where they break.",
   },
   {
     id: "The-Spark",
-    heading: "The Spark",
-    body: "I got into computers pretty young, mostly out of curiosity about how a screen could do so much. That curiosity turned into learning how things actually work under the hood, which eventually turned into noticing that most systems have flaws if you look closely enough.",
+    heading: "How I Got Started",
+    body: "I got into computers young, mostly because I wanted to know how a screen could do so much. Figuring out how things worked eventually turned into noticing that most systems have flaws if you look closely enough.",
   },
   {
     id: "The-Hackers-Path",
-    heading: "The Hacker's Path",
-    body: "The systems we rely on for our data and daily lives aren't perfect. They're only as strong as the people trying to break them, and as good as the people building them. That's basically what pulled me toward security. I didn't just want to build systems, I wanted to test them, find their weak points, and think like an attacker so I could build better defenses.",
+    heading: "Why Security",
+    body: "The systems we keep our data and our lives in aren't perfect, and they're only as good as the people building them and the people trying to break them. That's what pulled me toward security. Building something is half of it; I also want to know how someone would attack it and what it would take to stop them.",
   },
   {
     id: "Engineering-Curiosity",
-    heading: "Engineering Curiosity",
-    body: "To break something well, you have to understand it better than the people who built it. That mindset is what led me into cybersecurity and computer engineering, and it's kept me busy with CTFs, embedded devices, low level programming, and systems security ever since. I learn best by building things, especially things I actually need.",
+    heading: "How I Learn",
+    body: "Breaking something well means understanding it better than the people who built it, which is how I ended up spending my time on CTFs, embedded devices, low-level programming and systems security. I learn best by building things, usually things I need myself.",
   },
   {
     id: "Learning-Through-Creation",
-    heading: "Learning Through Creation",
-    body: "When I lost the remote to my LED strip, I built a replacement using MQTT, then later added Matter support for smart home compatibility. When my laptop's webcam and mic stopped working, I built a cross platform replacement with WebRTC, which got me into secure real time media, PWA design, and Linux GUI development along the way. Most of my projects start from a real problem I ran into, not a hypothetical one, and I try to build them properly with real data validation, access control, and clean code.",
+    heading: "Where My Projects Come From",
+    body: "When I lost the remote for my LED strip, I built a replacement, first on a Raspberry Pi and later on an ESP32 over MQTT. When my laptop's webcam and mic stopped working, I turned my iPhone into a replacement with WebRTC and learned real-time media, PWAs and Linux desktop apps along the way. Most of my projects start like that. Lately that's meant a jailbroken Echo Show, a Raspberry Pi that runs my home, and a notes system my AI assistants share.",
   },
   {
     id: "Pushing-the-Perimeter",
-    heading: "Pushing the Perimeter",
-    body: "I hold a cybersecurity certification from NYU and I'm currently working toward the OSCP. I also traveled to Milwaukee for CypherCon, a hacker conference with CTFs, talks, and a lot of people working on the same kinds of problems I'm interested in. It was a good reminder that this stuff is more fun with a community around it.",
+    heading: "Security Outside Class",
+    body: "I have a cybersecurity certification from NYU and I'm working toward the OSCP. I also went to CypherCon in Milwaukee, a hacker conference with CTFs and talks, and it was good to be around so many people working on the same problems I am.",
   },
   {
     id: "Beyond-the-Code",
-    heading: "Beyond the Code",
-    body: "Outside of code, I spend time at the gym and try to get out for adventure sports when I can. I like staying active and I like a good challenge, on or off the keyboard.",
+    heading: "Outside of Code",
+    body: "Outside of code, I go to the gym and get out for adventure sports when I can.",
   },
   {
     id: "What-Comes-Next",
-    heading: "What Comes Next",
-    body: "I'm still early in this. Right now that means finishing my degree, building projects that solve problems I actually run into, and getting better at security research along the way.",
+    heading: "What I'm Doing Now",
+    body: "Finishing my degree, building things I need, and getting better at security research.",
   },
 ];
 

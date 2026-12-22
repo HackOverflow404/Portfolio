@@ -21,7 +21,7 @@ const btnVariants = {
 
 export default function Home() {
   const bioText =
-    "I'm a computer engineer passionate about cybersecurity, software engineering, and shaping the future of intelligent, secure tech.";
+    "I'm a computer engineering student at UIUC. I build and break things, mostly in security, embedded hardware and self-hosted software.";
 
   return (
     <main className="h-[100dvh] overflow-hidden flex flex-col justify-center items-center px-6 relative cursor-none">
