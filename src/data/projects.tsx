@@ -177,8 +177,6 @@ const projects: ProjectEntry[] = [
 			"A personal notes system on my Raspberry Pi that every device opens over Tailscale and my AI assistants share, with an AI librarian that files and tidies my notes inside a sandbox, every change checked by plain rules and kept in git, and any AI edit to a note I wrote waiting for my approval.",
 		modalContent: {
 			title: "Pensieve",
-			// 60-second walkthrough with made-up notes: an AI answers from a shared note, then a proposed edit waits for approval.
-			embed: ["/videos/pensieve-demo.mp4"],
 			skills: [
 				"Self-Directed Ownership",
 				"Scope & Priority Management",
