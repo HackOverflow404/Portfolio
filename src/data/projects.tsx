@@ -174,15 +174,18 @@ const projects: ProjectEntry[] = [
 		id: "pensieve",
 		title: "Pensieve: A Self-Hosted Second Brain With an AI Librarian",
 		description:
-			"A personal notes system on my Raspberry Pi, opened from every device over Tailscale, with one-tap capture from my iPhone and an AI librarian that files, links and tidies my notes inside a sandbox, with every change checked by plain rules and kept in git.",
+			"A personal notes system on my Raspberry Pi that every device opens over Tailscale and my AI assistants share, with an AI librarian that files and tidies my notes inside a sandbox, every change checked by plain rules and kept in git, and any AI edit to a note I wrote waiting for my approval.",
 		modalContent: {
 			title: "Pensieve: Notes That File Themselves",
+			// 60-second walkthrough with made-up notes: an AI answers from a shared note, then a proposed edit waits for approval.
+			embed: ["/videos/pensieve-demo.mp4"],
 			skills: [
 				"Self-Directed Ownership",
 				"Scope & Priority Management",
 				"Python",
 				"JavaScript",
 				"Claude Code",
+				"OpenAI Codex",
 				"Raspberry Pi",
 				"Tailscale",
 				"Samba / NAS",
@@ -195,9 +198,11 @@ const projects: ProjectEntry[] = [
 			],
 			description: [
 				"My notes lived in too many places: a notes app on my phone, text files on my laptop, messages I sent myself. I wanted one copy that every device opens, that I own, and that organizes itself without giving an AI free rein over it. Pensieve keeps my notes on Mainframe, my Raspberry Pi, and serves them over Tailscale: as a SilverBullet web app on my iPhone's home screen, and as an Obsidian vault on my laptop over a Samba share. Every change is snapshotted into git every 15 minutes and backed up to a private GitHub repository.",
-				"Capturing has to be faster than forgetting, so I built a small capture service and iOS Shortcuts for it. A quick note, or anything shared from another app (text, a web page, a photo, a PDF), lands in the Inbox in one tap. Instinct, my assistant, can save notes the same way.",
-				"Filing is done by Carla Hayden, a librarian named after the former Librarian of Congress. Every 15 minutes, if my notes changed, she runs as Claude Code in headless mode inside a bubblewrap sandbox, on a separate git worktree where the real notes and the rest of the Pi don't exist. She moves Inbox notes into the right project or area, links notes that mention each other, combines notes about the same thing, and turns action lines into tasks.",
+				"Capturing has to be faster than forgetting, so I built a small capture service and iOS Shortcuts for it. A quick note, or anything shared from another app (text, a web page, a photo, a PDF), lands in the Inbox in one tap. Instinct, my assistant, can save notes the same way. On my laptop, a hotkey saves a quick note or whatever is on the clipboard, files dropped in a folder are sent on their own, and a sync job keeps a page for every project I'm working on up to date, with anything that looks like a password or key redacted first, so my notes know what I'm building without me writing it down.",
+				"Filing is done by Carla Hayden, a librarian named after the former Librarian of Congress. Every 15 minutes, if my notes changed, she runs as Claude Code in headless mode inside a bubblewrap sandbox, on a separate git worktree where the real notes and the rest of the Pi don't exist. She moves Inbox notes into the right project or area, links notes that mention each other, combines notes about the same thing, and turns action lines into tasks. If Claude is down or I've used up my plan's limit, she switches to OpenAI's Codex in the same sandbox, and when both are limited she waits and retries on her own.",
 				"What I care about most is that I don't have to trust her. A checker written in plain code, with no AI, compares her work to the original: she may only wrap existing words in links, add related-note lines, move the notes she was given and create a few new ones, and when she tidies or combines notes every original word has to survive in the same order. Anything else rejects the whole run and alerts my phone. Her work lands as one git commit, only on files nobody touched in the meantime, so a single git revert undoes it. When I move a note she filed or revert one of her runs, her script turns that into a lesson she reads on every run after.",
+				"I can also ask her for things directly from a page on my phone: find something, reformat a note, sort, combine, split, move or archive. Each request is checked the same way and lands as one commit I can revert, or, with one box ticked, becomes a proposal instead. Proposals are how any AI changes a note I wrote: Claude Code and Codex can only propose edits to my existing notes, and Instinct can only propose updates to what it remembers about me. A proposal shows the exact difference and alerts my phone, and nothing changes until I approve it.",
+				"Pensieve has also become how my assistants share what they know. Claude Code and Codex on my laptop pull context from it through a skill whenever my projects or past decisions come up, and save what the others should know. Instinct, the assistant I message on Telegram, reads a Google Drive copy of only the notes I've chosen to share. Every round, Carla rebuilds a page that says who's who, what each assistant saved recently and any hand-off one has left for another, so a note Instinct leaves for Claude Code reaches it without me passing it along.",
 				"Each run also gathers every open checkbox across my notes into a Tasks page, the web app's home page, where ticking an item ticks it in its source note. One allowlist note decides what AI can read, where it can write and what is shared with Instinct, and it's enforced with read-only bind mounts rather than a request in a prompt. A health check watches the services, the backups, the Inbox and the Pi's 2GB of memory, and reports problems through Home Assistant.",
 				"One bug took real digging: Obsidian on my laptop never saw Carla's changes, so notes she had filed stayed in its Inbox and failed to open. Linux gets no file events from a Samba mount for changes made on the server, so I wrote an Obsidian plugin that rescans the vault every minute and whenever the window regains focus, passing each difference through Obsidian's own handler as if its file watcher had reported it.",
 			],
@@ -293,7 +298,7 @@ const projects: ProjectEntry[] = [
 		id: "instinct",
 		title: "Instinct: A Private Voice Assistant on a Jailbroken Echo Show",
 		description:
-			"A voice assistant with a custom-trained wake word, on-device Whisper and Piper speech models on a Raspberry Pi, a WhatsApp bridge in Go, and a Kotlin dashboard on my LineageOS Echo Show that adapts to how close you are.",
+			"A voice assistant with a custom-trained wake word, on-device Whisper and Piper speech models on a Raspberry Pi, messaging bridges I wrote for WhatsApp (Go) and Telegram (Python), and a Kotlin dashboard on my LineageOS Echo Show that adapts to how close you are.",
 		modalContent: {
 			title: "Instinct: Building the Voice Assistant I Actually Wanted",
 			skills: [
@@ -307,6 +312,7 @@ const projects: ProjectEntry[] = [
 				"Speech Recognition & Synthesis",
 				"MediaPipe",
 				"SQLite",
+				"Telegram API",
 				"MQTT",
 				"Raspberry Pi",
 				"systemd",
@@ -314,9 +320,9 @@ const projects: ProjectEntry[] = [
 			],
 			description: [
 				"Once Clippy ran LineageOS, it had a microphone array, a speaker and a screen with no assistant behind them. I already message Instinct, an assistant, all day, so I made the Echo a voice front end for it. The Echo streams its microphone to my Raspberry Pi, which listens for a wake word I trained myself, \"Hey Clippy\", transcribes the request with Whisper, sends it to Instinct, and speaks the reply with Piper one sentence at a time, so the Echo starts talking as soon as the first sentence is ready.",
-				"Personal WhatsApp has no API, so I wrote a bridge in Go on the open-source whatsmeow library, with logic to tell which incoming message is actually the answer when the chat also holds messages I typed myself. Requests go through a SQLite outbox, so a reconnect resumes waiting instead of losing the request, and a crash never sends anything twice.",
+				"Personal WhatsApp has no API, so I first wrote a bridge in Go on the open-source whatsmeow library, with logic to tell which incoming message is actually the answer when the chat also holds messages I typed myself. Requests go through a SQLite outbox, so a reconnect resumes waiting instead of losing the request, and a crash never sends anything twice. When Instinct moved to Telegram, I wrote hedwig, a Python bridge on Telethon that signs in as me and serves the same API, so Clippy and my notes system moved over by changing one address. Telegram replies are often written by editing one message as it grows, so hedwig waits until a message stops changing before it passes the answer on.",
 				"Much of the work was deciding what not to send. A wake only counts if it's clearly louder than the room, Whisper's phantom transcripts of silence are dropped, \"never mind\" cancels a request, and saying the wake word mid-reply interrupts it. Commands meant for the Echo itself, like Bluetooth pairing or volume, are caught by a fixed grammar, with a small decision model as the fallback for anything ambiguous.",
-				"The Echo runs a Kotlin and Jetpack Compose app that doubles as an always-on dashboard: clock, weather, calendar and the Pi's health. A camera service on the Pi uses MediaPipe to tell how close someone is, so from across the room the dashboard reflows into a large clock and the next event. On a 2GB Pi, local Whisper takes about five seconds, so the speech engines can be swapped for a cloud provider with automatic fallback to the local models. The voice link kept dropping every 20 to 40 seconds, which I traced to the Echo's Wi-Fi driver dozing after background scans until the router gave up on it. It now runs over the USB cable to the Pi first, with Wi-Fi as a fallback held out of power save, and has run without a single drop since.",
+				"The Echo runs a Kotlin and Jetpack Compose app that doubles as an always-on dashboard: clock, weather, calendar and the Pi's health. A camera service on the Pi uses MediaPipe to tell how close someone is, so from across the room the dashboard reflows into a large clock and the next event. On a 2GB Pi, local Whisper takes about five seconds, so the speech engines can be swapped for a cloud provider with automatic fallback to the local models. Listening for the wake word was the most expensive thing it did: the wake model cost about 40% of a CPU core around the clock, even in an empty room. Now the Pi runs it only once the room gets loud enough to hold a wake phrase, and also scores the audio from just before that moment so the start of the phrase isn't lost, which took the assistant from about 45% of a core to 3%. The voice link kept dropping every 20 to 40 seconds, which I traced to the Echo's Wi-Fi driver dozing after background scans until the router gave up on it. It now runs over the USB cable to the Pi first, with Wi-Fi as a fallback held out of power save, and has run without a single drop since.",
 				"It spans embedded audio, speech models, a reverse-engineered messaging protocol, Android platform restrictions and three languages, and it's the assistant I actually wanted: my own wake word, my own hardware and my own data path.",
 			],
 			images: ["/Instinct-1.png"],
@@ -332,7 +338,7 @@ const projects: ProjectEntry[] = [
 		id: "mainframe",
 		title: "Mainframe: A Raspberry Pi Homelab, NAS, and Private Network",
 		description:
-			"A Raspberry Pi 4 that runs my home: a 2TB Samba NAS, Home Assistant fed over MQTT, a desk lamp driven through its own hacked RF remote, and the voice and security camera services for a jailbroken Echo Show, all reachable from anywhere over a Tailscale mesh.",
+			"A Raspberry Pi 4 that runs my home: a 2TB Samba NAS, Home Assistant fed over MQTT, a desk lamp driven through its own hacked RF remote, my self-hosted notes, and the voice and security camera services for a jailbroken Echo Show, all reachable from anywhere over a Tailscale mesh.",
 		modalContent: {
 			title: "Mainframe: The Little Computer That Runs My Home",
 			skills: [
@@ -354,9 +360,9 @@ const projects: ProjectEntry[] = [
 			description: [
 				"Mainframe is a Raspberry Pi 4 with 2GB of RAM: a deliberately grand name for a credit-card-sized computer that has become the backbone of everything I build at home. (My NAS on it is S.H.O.D.A.N, the Sentient Hyper-Optimized Data Access Network. It isn't sentient yet.)",
 				"Its first job was storage: a 2TB drive shared over Samba, split into an archive volume and a backups volume, which my laptop mounts on demand and which carried my whole home directory through a move from Ubuntu to Arch. Every device sits on a Tailscale mesh, so I can reach any of them from anywhere without opening a single router port.",
-				"From there it picked up responsibilities: Home Assistant in Docker, an MQTT broker for my ESP32 LED controllers, the kiosk for my TPS-L2 Spotify display, and everything behind Clippy, my jailbroken Echo Show. The Echo is wired to it over USB, so every ROM flash and app deploy goes through the Pi, and the voice assistant, the security camera recorder, the presence detector and the face check that unlocks my laptop all run on it as systemd services.",
+				"From there it picked up responsibilities: Home Assistant in Docker, an MQTT broker for my ESP32 LED controllers, the kiosk for my TPS-L2 Spotify display, and everything behind Clippy, my jailbroken Echo Show. The Echo is wired to it over USB, so every ROM flash and app deploy goes through the Pi, and the voice assistant, the security camera recorder, the presence detector and the face check that unlocks my laptop all run on it as systemd services. So do Pensieve, my self-hosted notes and their AI librarian, and the bridge that links my assistants to Telegram.",
 				"The newest piece is a desk lamp that only came with a 433 MHz remote. I recorded the remote's data line with the Pi, decoded its fixed-code protocol (a 20-bit address and a 4-bit button), and wired the Pi into the remote so it can press any button through the remote's own transmitter using DMA-timed waveforms. The physical buttons still work, and Clippy's voice assistant can press them too.",
-				"To get all of this into Home Assistant without hand-written config, I wrote mainframe-bridge, a Python service that registers the lamp, the Pi's health, its drives and services, and the security camera over MQTT discovery, with a last-will message so a crash shows everything as unavailable instead of silently stale. It's a single board doing the work of a NAS, a VPN, a smart home hub, a camera recorder, a kiosk and an Android dev server, and every piece of it was set up, broken and fixed by me.",
+				"To get all of this into Home Assistant without hand-written config, I wrote mainframe-bridge, a Python service that registers the lamp, the Pi's health, its drives and services, and the security camera over MQTT discovery, with a last-will message so a crash shows everything as unavailable instead of silently stale. It now covers every service on the Pi: each one appears in Home Assistant with its memory use, an on/off switch and a restart button, the bridge restarts any service that stays down for 90 seconds (at most once an hour), and a System Health page and phone alerts say in plain words what's wrong, with a button to fix it. It's a single board doing the work of a NAS, a VPN, a smart home hub, a camera recorder, a kiosk and an Android dev server, and every piece of it was set up, broken and fixed by me.",
 			],
 		},
 	},

@@ -48,6 +48,7 @@ const skills: Skills = {
 		"Cross-Platform Apps": "crossplatform.svg",
 		"Responsive Design": "responsive.svg",
 		"REST APIs": "rest.svg",
+		"Telegram API": "telegram.svg",
 		"Progressive Web Apps (PWA)": "pwa.svg",
 		LaTeX: "latex.svg",
 		"Android Development": "android.svg",
@@ -97,6 +98,7 @@ const skills: Skills = {
 		MediaPipe: "mediapipe.svg",
 		ONNX: "onnx.svg",
 		"Claude Code": "claude.svg",
+		"OpenAI Codex": "openai.svg",
 		"Speech Recognition & Synthesis": "speech.svg",
 	},
 };
@@ -105,8 +107,8 @@ export default skills;
 
 // Soft Skills: Leadership & Team Management, Communication & Explanation, Collaboration & Teamwork, Creative Thinking, Research & Analytical Thinking, Self-Directed Ownership, Empathy-Driven Design, Scope & Priority Management
 // Core Programming Languages: Python, C, C++, JavaScript, TypeScript, Java, HTML/CSS, Kotlin, Go, Dart
-// Software & Web Development: React/React Native, Next.js, Qt, PyQt5, Flask, Spring Boot, SQLite, Node.js, Docker, Kubernetes, Firebase, Google Cloud Platform, Azure, Vercel, Figma, Tailwind CSS, Git, Cross-Platform Apps, Responsive Design, REST APIs, Progressive Web Apps (PWA), LaTeX, Android Development, Flutter
+// Software & Web Development: React/React Native, Next.js, Qt, PyQt5, Flask, Spring Boot, SQLite, Node.js, Docker, Kubernetes, Firebase, Google Cloud Platform, Azure, Vercel, Figma, Tailwind CSS, Git, Cross-Platform Apps, Responsive Design, REST APIs, Telegram API, Progressive Web Apps (PWA), LaTeX, Android Development, Flutter
 // Embedded Systems & Hardware: ESP32, MicroPython, Raspberry Pi, Circuit Design, MQTT, Protocol Debugging, GStreamer, FFmpeg, Bluetooth Audio, LineageOS / AOSP
 // Homelab & Infrastructure: Tailscale, Samba / NAS, Home Assistant, Portainer, systemd
 // Cybersecurity & Systems: Pentesting Fundamentals, Reverse Engineering, WebRTC, Network Analysis, CTFs, Hashcat, Frida, JADX, Burp Suite, Nmap, Linux, Shell Scripting, Qemu, Systems Programming
-// AI & ML: LangChain + OpenAI, YOLO, TensorFlow, PyTorch, Pandas, MediaPipe, ONNX, Claude Code, Speech Recognition & Synthesis
+// AI & ML: LangChain + OpenAI, YOLO, TensorFlow, PyTorch, Pandas, MediaPipe, ONNX, Claude Code, OpenAI Codex, Speech Recognition & Synthesis

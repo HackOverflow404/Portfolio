@@ -322,6 +322,22 @@ export default function ProjectsPage() {
                     {selected.modalContent.embed.map((url, idx) => {
                       const isYouTube = url.includes("youtube.com") || url.includes("youtu.be");
                       const isTerminal = url.includes("ece391") || url.includes("kernel");
+                      // A video hosted with the site (e.g. "/videos/demo.mp4") plays in a native player.
+                      const isVideo = /\.(mp4|webm)$/i.test(url);
+                      if (isVideo) {
+                        return (
+                          <div key={idx} className="cursor-target cursor-none w-full border border-cyan-500 rounded shadow-lg overflow-hidden aspect-video bg-black">
+                            <video
+                              src={url.startsWith("http") ? url : getAssetUrl(url)}
+                              title={`Demo video ${idx + 1}`}
+                              className="w-full h-full"
+                              controls
+                              playsInline
+                              preload="metadata"
+                            />
+                          </div>
+                        );
+                      }
                       return (
                         <div
                           key={idx}
